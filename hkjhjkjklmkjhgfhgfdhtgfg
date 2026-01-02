@@ -1,0 +1,72 @@
+test = getconnections(game:GetService("Players").LocalPlayer.PlayerScripts.Client:GetPropertyChangedSignal("Enabled"))
+test1 = getconnections(game:GetService("Players").LocalPlayer.PlayerScripts.Client:GetPropertyChangedSignal("Disabled"))
+test2 = getconnections(game:GetService("Players").LocalPlayer.PlayerScripts.Client:GetPropertyChangedSignal("Parent"))
+
+for _, i in pairs(test) do
+    print("Disabled Enabled") 
+
+    if i.Function then 
+        functioninfozz = debug.getinfo(i.Function)
+
+        if functioninfozz then 
+            for _, functionpatch in pairs(getgc(true)) do 
+                if typeof(functionpatch) == "function" then 
+                    functioninfo = debug.getinfo(functionpatch)
+
+                    if functioninfo and functioninfo.source == functioninfozz.source then 
+                        hookfunction(functionpatch, function()
+                            print("Niqued Bg")
+
+                            return
+                        end)
+                    end
+                end
+            end
+        end
+    end
+    i:Disable()
+
+
+    
+    game:GetService("Players").LocalPlayer.PlayerScripts.Client.Disabled = true
+end
+
+for _, i in pairs(test2) do
+    print("Disabled Parent") 
+    if i.Function then 
+        functioninfozz = debug.getinfo(i.Function)
+
+        if functioninfozz then 
+            for _, functionpatch in pairs(getgc(true)) do 
+                if typeof(functionpatch) == "function" then 
+                    functioninfo = debug.getinfo(functionpatch)
+
+                    if functioninfo and functioninfo.source == functioninfozz.source then 
+                        print(functioninfo.name)
+                    end
+                end
+            end
+        end
+    end
+    i:Disable()
+end
+
+for _, i in pairs(test1) do 
+    print("Disabled Disabled")
+    if i.Function then 
+        functioninfozz = debug.getinfo(i.Function)
+
+        if functioninfozz then 
+            for _, functionpatch in pairs(getgc(true)) do 
+                if typeof(functionpatch) == "function" then 
+                    functioninfo = debug.getinfo(functionpatch)
+
+                    if functioninfo and functioninfo.source == functioninfozz.source then 
+                        print(functioninfo.name)
+                    end
+                end
+            end
+        end
+    end
+    i:Disable()
+end
